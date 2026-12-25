@@ -626,5 +626,26 @@ This project is distributed under the [GNU General Public License v3.0](LICENSE)
 
 </div>
 =======
+
+
+
 # GMT458-Final-Project-DiDE
 >>>>>>> f9c8b80fdbf87a3a44210d82f4b835f37bbbded4
+
+
+## My contribution to DiDE
+
+I chose to test the GeoJSON export because I wanted to check one thing: when I open an exported point on a map, is it still in the right place? I used a point on the Beytepe campus because it is a place I know.
+
+The latitude of my test point is 39.87009 and the longitude is 32.73185. GeoJSON uses longitude first, so I expected to see `[32.73185, 39.87009]` in the file. If these numbers change places, the file can still open, but the point will appear somewhere else.
+
+I added a Python test that opens the sample ZIP and reads `events.geojson`. It finds the Beytepe point and checks its coordinates. I first ran the test on my Windows computer and got `OK`. Then I ran it with GitHub Actions, and it passed there too. So far, I have tested the saved ZIP file. My next step is to run the same check on a new export from DiDE.
+
+### Why I chose this test
+
+Goodchild and Li (2012) explain why it is important to check geographic data collected by volunteers. Goudarzi and Landry (2017) used known GPS points to check positions on a map. For my project, I used a similar idea on a smaller scale. I knew the coordinates I expected at Beytepe, so I could compare them with the numbers in the exported file.
+
+### References
+
+- Goodchild, M. F., & Li, L. (2012). Assuring the quality of volunteered geographic information. *Spatial Statistics*, 1, 110–120. [Scopus](https://www.scopus.com/pages/publications/84864298673)
+- Goudarzi, M. A., & Landry, R. Jr. (2017). Assessing horizontal positional accuracy of Google Earth imagery in the city of Montreal, Canada. *Geodesy and Cartography*, 43(2), 56–65. [Scopus](https://www.scopus.com/pages/publications/85021315759)
